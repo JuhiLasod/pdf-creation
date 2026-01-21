@@ -1,0 +1,22 @@
+{
+    "101":[
+        "public/file1.js",
+        "public/file2.js",
+        "public/file3.js",
+        "public/file4.js"
+    ],
+    "102":[
+        "public/file2.js",
+        "public/file4.js"
+    ],
+    "103":[
+        "public/file1.js",
+        "public/file2.js"
+        
+    ],
+    "104":[
+        "public/file1.js",
+        "public/file3.js"
+        
+    ]
+}
