@@ -1,22 +1,18 @@
 {
     "101":[
-        "public/file1.js",
-        "public/file2.js",
-        "public/file3.js",
-        "public/file4.js"
-    ],
-    "102":[
-        "public/file2.js",
-        "public/file4.js"
-    ],
-    "103":[
-        "public/file1.js",
-        "public/file2.js"
+        "public/index.js",
+        "public/approvalSection.js",
+        "public/scopeOfSupply.js",
+        "public/constructionDetails.js",
+        "public/materialOfConstruction.js",
+        "public/projectDocumentation.js",
+        "public/delivery.js",
+        "public/scopeOfSupplyAndPrice.js",
+        "public/termsAndConditions.js",
+        "public/approvalSection.js"
         
-    ],
-    "104":[
-        "public/file1.js",
-        "public/file3.js"
+
         
     ]
+    
 }

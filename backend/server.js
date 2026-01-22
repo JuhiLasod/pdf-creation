@@ -19,9 +19,16 @@ app.use(cors({
 app.get("/api", (req, res) => {
     res.send("Hello World!");
 });
+const headerImgBase64 = fs.readFileSync("./public/assets/headerImg.jpg", "base64");
+let headerHtml = fs.readFileSync("./public/header.html", "utf8");
+headerHtml = headerHtml.replace("{{HEADER_IMAGE}}", headerImgBase64);
 
-const headerHtml = fs.readFileSync("./public/header.html", "utf8");
-const footerHtml = fs.readFileSync("./public/footer.html", "utf8");
+const footerImgBase64 = fs.readFileSync("./public/assets/footerImg.jpg", "base64");
+let footerHtml = fs.readFileSync("./public/footer.html", "utf8");
+footerHtml = footerHtml.replace("{{FOOTER_IMAGE}}", footerImgBase64);
+
+// const headerHtml = fs.readFileSync("./public/header.html", "utf8");
+// const footerHtml = fs.readFileSync("./public/footer.html", "utf8");
 
 let browser;
 
@@ -37,6 +44,7 @@ const getBrowser = async () => {
 
 app.post("/get-blob", async (req, res) => {
     console.log("BODY:", req.body);
+    
     const filesToSend = mapping[Number(req.body.id)];
     console.log("FILES TO SEND:", filesToSend);
     if (!filesToSend) {
@@ -48,14 +56,14 @@ app.post("/get-blob", async (req, res) => {
 
     let bodyContent = ""
 
-    for (let k = 0; k < 100; k++) {
+    // for (let k = 0; k < 100; k++) {
         let html;
         for (const filePath of filesToSend) {
-            html = functionMap[filePath](req.body.name);
+            html = functionMap[filePath](req.body.rows);
             bodyContent += `<div>${html}</div>`;
 
         }
-    }
+    // }
     const mergedHtml = htmlWrapper(bodyContent);
     console.log("MERGED HTML:", mergedHtml);
 
@@ -70,10 +78,10 @@ app.post("/get-blob", async (req, res) => {
             format: "A4",
             displayHeaderFooter: true,
             margin: {
-                top: "100px",
+                top: "170px",
                 bottom: "100px",
-                left: "40px",
-                right: "40px",
+                left: "30px",
+                right: "30px",
             },
             headerTemplate: `<div style="margin:0;padding:0;">${headerHtml}</div>`,
             footerTemplate: `<div style="margin:0;padding:0;">${footerHtml}</div>`,

@@ -4,9 +4,19 @@ import './App.css'
 function App() {
 
   const [id, setId] = React.useState("");
-  const [name, setName] = React.useState("");
+  // const [name, setName] = React.useState("");
   const [timer, setTimer] = React.useState("00:00.000");
   const [isDownloading, setIsDownloading] = React.useState(false);
+  const [rows, setRows] = React.useState([
+  {
+    slNo: "1",
+    description: "",
+    tagNo: "",
+    rating: "",
+    quantity: "",
+  },
+]);
+
   const formatTime = (ms) => {
     const minutes = Math.floor(ms / 60000);
     const seconds = Math.floor((ms % 60000) / 1000);
@@ -31,7 +41,7 @@ function App() {
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ id ,name}),
+      body: JSON.stringify({ id, rows }),
     });
 
     if (!response.ok) {
@@ -50,8 +60,27 @@ function App() {
     a.remove();
     window.URL.revokeObjectURL(url);
     clearInterval(interval);
-      // setIsDownloading(false);
+    // setIsDownloading(false);
   };
+  const handleChange = (index, field, value) => {
+  const updatedRows = [...rows];
+  updatedRows[index][field] = value;
+  setRows(updatedRows);
+};
+
+const addRow = () => {
+  setRows([
+    ...rows,
+    {
+      slNo: (rows.length + 1).toString(),
+      description: "",
+      tagNo: "",
+      rating: "",
+      quantity: "",
+    },
+  ]);
+};
+
 
 
   return (
@@ -62,18 +91,70 @@ function App() {
         onChange={(e) => setId(e.target.value)}
         placeholder="Enter ID"
       />
-      <input
-        type="text"
-        value={name}
-        onChange={(e) => setName(e.target.value)}
-        placeholder="Enter Name"
-      />
+      <table border="1" cellPadding="6">
+        <thead>
+          <tr>
+            <th>Sl. No</th>
+            <th>Description</th>
+            <th>Tag No</th>
+            <th>Rating / Voltage</th>
+            <th>Quantity</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {rows.map((row, index) => (
+            <tr key={index}>
+              <td>{row.slNo}</td>
+
+              <td>
+                <input
+                  value={row.description}
+                  onChange={(e) =>
+                    handleChange(index, "description", e.target.value)
+                  }
+                />
+              </td>
+
+              <td>
+                <input
+                  value={row.tagNo}
+                  onChange={(e) =>
+                    handleChange(index, "tagNo", e.target.value)
+                  }
+                />
+              </td>
+
+              <td>
+                <input
+                  value={row.rating}
+                  onChange={(e) =>
+                    handleChange(index, "rating", e.target.value)
+                  }
+                />
+              </td>
+
+              <td>
+                <input
+                  value={row.quantity}
+                  onChange={(e) =>
+                    handleChange(index, "quantity", e.target.value)
+                  }
+                />
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      <button onClick={addRow}>Add Row</button>
+
       <button onClick={handleDownload}>
         download pdf
       </button>
-        <div style={{ marginTop: "10px" }}>
-          {timer} 
-        </div>
+      <div style={{ marginTop: "10px" }}>
+        {timer}
+      </div>
     </>
   )
 }
